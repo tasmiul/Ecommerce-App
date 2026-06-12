@@ -1,0 +1,71 @@
+{% extends 'base/base.html' %} {% block content %}
+
+<div class="row">
+  <div class="col-md-5">
+    <img src="{{ product.product_image.url }}" class="img-fluid rounded" />
+  </div>
+
+  <div class="col-md-7">
+    <h2>{{ product.product_name }}</h2>
+
+    <hr />
+
+    <p>
+      <strong>Category:</strong>
+
+      {{ product.category }}
+    </p>
+
+    <p>
+      <strong>Price:</strong>
+
+      {{ product.price }}
+    </p>
+
+    <p>
+      <strong>Stock:</strong>
+
+      {{ product.stock }}
+    </p>
+
+    <p>
+      <strong>Description:</strong>
+
+      {{ product.description }}
+    </p>
+
+    {% if request.user.user_type == "Customer" %}
+
+    <a href="{% url 'order_product' product.id %}" class="btn btn-success">
+      Order Product
+    </a>
+
+    <a href="{% url 'review' product.id %}" class="btn btn-primary">
+      Add Review
+    </a>
+
+    {% endif %}
+  </div>
+</div>
+
+<hr />
+
+<h3>Product Reviews</h3>
+
+{% for i in reviews %}
+
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>{{ i.customer.user.username }}</h5>
+
+    <p>Rating: {{ i.rating }}/5</p>
+
+    <p>{{ i.comments }}</p>
+  </div>
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">No Reviews Available</div>
+
+{% endfor %} {% endblock %}

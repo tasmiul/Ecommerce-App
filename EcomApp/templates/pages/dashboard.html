@@ -1,0 +1,215 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+{% if request.user.user_type == "Admin" %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Admin Dashboard</h2>
+
+    <div>
+
+        <a
+            href="{% url 'add_category' %}"
+            class="btn btn-primary"
+        >
+            Add Category
+        </a>
+
+        <a
+            href="{% url 'add_product' %}"
+            class="btn btn-success"
+        >
+            Add Product
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+
+        Products
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th>Image</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+
+            </tr>
+
+            {% for i in product_data %}
+
+            <tr>
+
+                <td>
+                    <img
+                        src="{{ i.product_image.url }}"
+                        width="70"
+                    >
+                </td>
+
+                <td>{{ i.product_name }}</td>
+
+                <td>{{ i.category }}</td>
+
+                <td>{{ i.price }}</td>
+
+                <td>{{ i.stock }}</td>
+
+                <td>
+
+                    <a
+                        href="{% url 'view_product' i.id %}"
+                        class="btn btn-info btn-sm"
+                    >
+                        View
+                    </a>
+
+                    <a
+                        href="{% url 'edit_product' i.id %}"
+                        class="btn btn-warning btn-sm"
+                    >
+                        Edit
+                    </a>
+
+                    <a
+                        href="{% url 'delete_product' i.id %}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <div class="card-header">
+
+        Orders
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Payment</th>
+                <th>Status</th>
+
+            </tr>
+
+            {% for i in order_data %}
+
+            <tr>
+
+                <td>{{ i.customer }}</td>
+
+                <td>{{ i.product }}</td>
+
+                <td>{{ i.quantity }}</td>
+
+                <td>{{ i.payment_method }}</td>
+
+                <td>{{ i.payment_status }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+
+{% if request.user.user_type == "Customer" %}
+
+<h2 class="mb-4">
+    Available Products
+</h2>
+
+<div class="row">
+
+    {% for i in product_data %}
+
+    <div class="col-md-4">
+
+        <div class="card mb-4 shadow">
+
+            <img
+                src="{{ i.product_image.url }}"
+                class="card-img-top"
+                style="height:250px;"
+            >
+
+            <div class="card-body">
+
+                <h5>
+                    {{ i.product_name }}
+                </h5>
+
+                <p>
+                    Category:
+                    {{ i.category }}
+                </p>
+
+                <p>
+                    Price:
+                    {{ i.price }}
+                </p>
+
+                <a
+                    href="{% url 'view_product' i.id %}"
+                    class="btn btn-primary"
+                >
+                    View Product
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

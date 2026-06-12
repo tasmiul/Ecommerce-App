@@ -1,0 +1,35 @@
+{% extends 'base/base.html' %} {% block content %}
+
+<h2 class="mb-4">My Orders</h2>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table table-bordered">
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Payment Method</th>
+        <th>Transaction Details</th>
+        <th>Payment Status</th>
+      </tr>
+
+      {% for i in data %}
+
+      <tr>
+        <td>{{ i.product.product_name }}</td>
+
+        <td>{{ i.quantity }}</td>
+
+        <td>{{ i.payment_method }}</td>
+
+        <td>{{ i.transaction_details }}</td>
+
+        <td>{{ i.payment_status }}</td>
+      </tr>
+
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock %}
